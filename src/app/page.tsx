@@ -7,6 +7,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { copy, experiences, profile, projects, skillGroups, type Language } from "@/data/portfolio";
 import { usePortfolioMotion } from "@/hooks/usePortfolioMotion";
+import TypewriterText from "@/components/TypewriterText";
 
 export default function Home() {
   const pageRef = useRef<HTMLDivElement>(null);
@@ -92,7 +93,7 @@ export default function Home() {
         <section className="intro section-shell" id="tentang">
           <div className="section-label">01 / {t.about}</div>
           <div className="intro-copy">
-            <p>{t.intro}</p>
+            <p><TypewriterText text={t.intro} /></p>
           </div>
           <div className="intro-detail">
             <p>{t.aboutText}</p>

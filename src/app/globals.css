@@ -174,6 +174,27 @@ button { font: inherit; }
   line-height: .98;
   letter-spacing: -3px;
 }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.typewriter-caret { display: none; }
+.typewriter-text.is-typing .typewriter-caret {
+  display: inline-block;
+  height: .85em;
+  margin-left: .08em;
+  border-right: 3px solid var(--blue);
+  vertical-align: -.05em;
+  animation: typewriter-blink .8s step-end infinite;
+}
+@keyframes typewriter-blink { 50% { opacity: 0; } }
 .intro-detail { border-left: 2px solid var(--ink); padding-left: 32px; }
 .intro-detail > p { margin: 0 0 35px; max-width: 480px; font-size: 16px; line-height: 1.75; }
 .intro-detail dl { margin: 0; }
@@ -365,4 +386,5 @@ footer > a:last-child { height: 84px; display: flex; align-items: center; justif
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
+  .typewriter-text.is-typing .typewriter-caret { animation: none; }
 }
