@@ -2,14 +2,44 @@
 
 import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight, Mail, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 import { copy, experiences, profile, projects, skillGroups, type Language } from "@/data/portfolio";
+import { usePortfolioMotion } from "@/hooks/usePortfolioMotion";
 
 export default function Home() {
+  const pageRef = useRef<HTMLDivElement>(null);
   const [lang, setLang] = useState<Language>("id");
   const [menuOpen, setMenuOpen] = useState(false);
   const t = copy[lang];
   const navTargets = ["tentang", "pengalaman", "proyek", "keahlian", "pendidikan", "kontak"];
+  const setMenuClosed = useCallback(() => setMenuOpen(false), []);
+  const closeMobileMenu = usePortfolioMotion(pageRef, setMenuClosed);
+
+  useGSAP(
+    () => {
+      if (!menuOpen) return;
+
+      gsap.fromTo(
+        ".nav a",
+        { autoAlpha: 0, y: -10 },
+        { autoAlpha: 1, y: 0, duration: 0.22, stagger: 0.035, ease: "power2.out" },
+      );
+    },
+    { scope: pageRef, dependencies: [menuOpen], revertOnUpdate: true },
+  );
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") closeMobileMenu();
+    }
+
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [menuOpen, closeMobileMenu]);
 
   function switchLanguage(next: Language) {
     setLang(next);
@@ -17,14 +47,14 @@ export default function Home() {
   }
 
   return (
-    <>
+    <div className="portfolio-home" ref={pageRef}>
       <header className="site-header">
         <Link className="brand" href="/" aria-label="Dwi Reza Ariyadi — Beranda">
           DRA<span>.</span>
         </Link>
-        <nav className={menuOpen ? "nav nav-open" : "nav"} aria-label="Navigasi utama">
+        <nav id="primary-navigation" className={menuOpen ? "nav nav-open" : "nav"} aria-label="Navigasi utama">
           {t.nav.map((label, index) => (
-            <a key={label} href={`#${navTargets[index]}`} onClick={() => setMenuOpen(false)}>
+            <a key={label} href={`#${navTargets[index]}`} onClick={() => menuOpen && closeMobileMenu()}>
               <span>0{index + 1}</span>{label}
             </a>
           ))}
@@ -34,7 +64,7 @@ export default function Home() {
             {lang === "id" ? "ID" : "EN"}
             <span>↗</span>
           </button>
-          <button className="menu-button" type="button" aria-label={menuOpen ? "Tutup menu" : "Buka menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+          <button className="menu-button" type="button" aria-label={menuOpen ? "Tutup menu" : "Buka menu"} aria-controls="primary-navigation" aria-expanded={menuOpen} onClick={() => menuOpen ? closeMobileMenu() : setMenuOpen(true)}>
             {menuOpen ? <X /> : <Menu />}
           </button>
         </div>
@@ -46,7 +76,7 @@ export default function Home() {
           <div className="hero-grid">
             <div>
               <p className="eyebrow"><span />{t.availability}</p>
-              <h1 id="hero-title">DWI REZA<br /><span>ARIYADI</span></h1>
+              <h1 id="hero-title"><span className="hero-line">DWI REZA</span><br /><span className="hero-line hero-name">ARIYADI</span></h1>
             </div>
             <aside className="hero-aside">
               <p className="role">{t.role}</p>
@@ -171,6 +201,6 @@ export default function Home() {
         <p>© 2026 DWI REZA ARIYADI</p>
         <a href="#hero-title" aria-label="Kembali ke atas">TOP ↑</a>
       </footer>
-    </>
+    </div>
   );
 }

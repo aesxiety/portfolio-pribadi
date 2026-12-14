@@ -2,13 +2,16 @@
 
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { profile, projects, type Language } from "@/data/portfolio";
+import { usePortfolioMotion } from "@/hooks/usePortfolioMotion";
 
 type Project = (typeof projects)[number];
 
 export default function ProjectDetail({ project }: { project: Project }) {
+  const pageRef = useRef<HTMLElement>(null);
   const [lang, setLang] = useState<Language>("id");
+  usePortfolioMotion(pageRef, () => undefined);
 
   function switchLanguage(next: Language) {
     setLang(next);
@@ -16,7 +19,7 @@ export default function ProjectDetail({ project }: { project: Project }) {
   }
 
   return (
-    <main className="case-page">
+    <main className="case-page" ref={pageRef}>
       <header className="case-header">
         <Link className="brand" href="/" aria-label="Kembali ke beranda">DRA<span>.</span></Link>
         <div className="case-header-actions">

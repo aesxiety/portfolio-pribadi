@@ -64,6 +64,7 @@ button { font: inherit; }
 .nav a span { font-family: monospace; font-size: 9px; color: #666; }
 .nav a:hover { background: var(--ink); color: var(--white); }
 .nav a:hover span { color: var(--lime); }
+.nav a.is-active { box-shadow: inset 0 -4px 0 var(--blue); }
 .header-actions { height: 84px; display: flex; align-items: center; justify-content: center; }
 .lang-switch {
   width: 84px;
@@ -110,7 +111,8 @@ button { font: inherit; }
   letter-spacing: -11px;
   text-transform: uppercase;
 }
-.hero h1 span { color: var(--lime); -webkit-text-stroke: 2px var(--ink); text-shadow: 7px 7px 0 var(--ink); }
+.hero h1 .hero-line { display: inline-block; }
+.hero h1 .hero-name { color: var(--lime); -webkit-text-stroke: 2px var(--ink); text-shadow: 7px 7px 0 var(--ink); }
 .hero-aside {
   border-left: 2px solid var(--white);
   padding: 15px 0 15px 32px;
@@ -301,7 +303,7 @@ footer > a:last-child { height: 84px; display: flex; align-items: center; justif
   .hero-index { height: 38px; }
   .hero-grid { min-height: 560px; grid-template-columns: 1fr; align-content: center; padding: 38px 20px 30px; }
   .hero h1 { font-size: clamp(58px,20vw,92px); letter-spacing: -5px; }
-  .hero h1 span { text-shadow: 4px 4px 0 var(--ink); }
+  .hero h1 .hero-name { text-shadow: 4px 4px 0 var(--ink); }
   .hero-aside { margin-top: 34px; border-left: 0; border-top: 2px solid var(--white); padding: 22px 0 0; }
   .hero-ticker { width: 100%; overflow: hidden; gap: 16px; justify-content: space-between; padding-inline: 12px; white-space: nowrap; font-size: 13px; }
   .hero-ticker span, .hero-ticker b { flex: 0 0 auto; }
